@@ -734,18 +734,28 @@ static bool scn_blk_str_bgn(Scanner *scanner, TSLexer *lexer, TSSymbol result_sy
         if (is_nwl(lexer->lookahead)) {
             adv_nwl(scanner, lexer);
         }
-        while (lexer->lookahead != 0) {
+        // Auto-detect the content indentation from the first non-empty line (YAML 1.2.2 section 8.1.1.1). CR and LF
+        // are separate line breaks here, so a CRLF line counts its spaces at the CR.
+        int32_t max_empty = 0;
+        for (;;) {
             if (lexer->lookahead == ' ') {
                 adv(scanner, lexer);
             } else if (is_nwl(lexer->lookahead)) {
-                if (scanner->cur_col - 1 < ind) {
-                    break;
+                if (scanner->cur_col > max_empty) {
+                    max_empty = scanner->cur_col;
                 }
-                ind = scanner->cur_col - 1;
                 adv_nwl(scanner, lexer);
             } else {
-                if (scanner->cur_col - 1 > ind) {
-                    ind = scanner->cur_col - 1;
+                if (lexer->lookahead != 0 && scanner->cur_col > cur_ind) {
+                    // "It is an error for any of the leading empty lines to contain more spaces than the first
+                    // non-empty line."
+                    if (max_empty > scanner->cur_col) {
+                        return false;
+                    }
+                    ind = (int16_t)(scanner->cur_col - 1);
+                } else if (max_empty - 1 > ind) {
+                    // No content line: the longest leading line sets the indentation.
+                    ind = (int16_t)(max_empty - 1);
                 }
                 break;
             }
@@ -852,6 +862,13 @@ static bool scan(Scanner *scanner, TSLexer *lexer, const bool *valid_symbols) {
             }
             skp(scanner, lexer);
         } else if (lexer->lookahead == '\t') {
+            // Inside a block scalar a line is an empty line (spaces only) or starts with the content indentation in
+            // spaces; a tab before that is neither (YAML 1.2.2 sections 6.1, 8.1.3, 8.1.1.2).
+            // Refuse in error mode too: there the scanner would otherwise return a token the parser accepts.
+            if (valid_symbols[BR_BLK_STR_CTN] && cur_ind_typ == IND_STR &&
+                scanner->cur_row > scanner->row && leading_spaces <= cur_ind && !has_tab_ind) {
+                return false;
+            }
             has_tab_ind = true;
             skp(scanner, lexer);
         } else if (is_nwl(lexer->lookahead)) {
