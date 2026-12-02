@@ -3,7 +3,7 @@ $(error Windows is not supported)
 endif
 
 LANGUAGE_NAME := tree-sitter-yaml
-HOMEPAGE_URL := https://github.com/tree-sitter-grammars/tree-sitter-yaml
+HOMEPAGE_URL := https://github.com/wotjr1649/tree-sitter-yaml
 VERSION := 0.7.2
 
 # repository

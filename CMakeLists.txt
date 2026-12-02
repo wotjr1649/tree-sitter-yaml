@@ -3,14 +3,15 @@ cmake_minimum_required(VERSION 3.13)
 project(tree-sitter-yaml
         VERSION "0.7.2"
         DESCRIPTION "YAML grammar for tree-sitter"
-        HOMEPAGE_URL "https://github.com/tree-sitter-grammars/tree-sitter-yaml"
+        HOMEPAGE_URL "https://github.com/wotjr1649/tree-sitter-yaml"
         LANGUAGES C)
 
 option(BUILD_SHARED_LIBS "Build using shared libraries" ON)
 option(TREE_SITTER_REUSE_ALLOCATOR "Reuse the library allocator" OFF)
 
-set(TREE_SITTER_ABI_VERSION 14 CACHE STRING "Tree-sitter ABI version")
-if(NOT ${TREE_SITTER_ABI_VERSION} MATCHES "^[0-9]+$")
+file(STRINGS "${CMAKE_CURRENT_SOURCE_DIR}/ci/tree-sitter-abi.txt" TREE_SITTER_DEFAULT_ABI_VERSION)
+set(TREE_SITTER_ABI_VERSION "${TREE_SITTER_DEFAULT_ABI_VERSION}" CACHE STRING "Tree-sitter ABI version")
+if(NOT "${TREE_SITTER_ABI_VERSION}" MATCHES "^[0-9]+$")
     unset(TREE_SITTER_ABI_VERSION CACHE)
     message(FATAL_ERROR "TREE_SITTER_ABI_VERSION must be an integer")
 endif()

@@ -2,7 +2,7 @@ name: Fuzz
 
 on:
   push:
-    branches: [master]
+    branches: [main]
     paths:
       - src/schema.core.c
       - src/scanner.c
