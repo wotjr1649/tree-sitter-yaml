@@ -20,6 +20,21 @@ tree-sitter = "0.27"
 tree-sitter-yaml = { git = "https://github.com/wotjr1649/tree-sitter-yaml", rev = "<commit>" }
 ```
 
+## What is tested
+
+CI runs for every pull request and push to `main`:
+
+- **C parser** (`src/parser.c`, `src/scanner.c`), on Linux, macOS and Windows: `src/` must regenerate byte for byte
+  with the pinned CLI and ABI, and `tree-sitter test` runs the corpus in `test/corpus/` and the highlight tests. On
+  Linux: every `in.yaml` of the yaml-test-suite is parsed and the cases without an `error` file must parse without errors
+  (cases with one may parse either way; see [docs/limitations.md](docs/limitations.md)), and `tree-sitter fuzz` edits the
+  corpus. Changes to the scanner also run a libFuzzer job on it.
+- **Rust binding** (`bindings/rust`), on Linux, macOS and Windows: `cargo test` with the `tree-sitter` crate 0.27,
+  including the tests in `tests/`.
+
+The C, Go, Node.js, Python and Swift bindings and the CMake, Make and package manifests are kept from the original
+grammar but are not built or tested here.
+
 ## References
 
 - [YAML version 1.2](https://yaml.org/spec/1.2.2/)
