@@ -55,11 +55,14 @@ mod tests {
         parser
             .set_language(&super::LANGUAGE.into())
             .expect("Error loading YAML parser");
-        // Inputs whose trees used to end before the end of the input (issue #14).
+        // Invalid input whose trees used to end before the end of the input (issue #14). A stream is the whole input
+        // (YAML 1.2.2 section 9.2); which nodes error recovery builds is not specified, so only the extent is checked.
         for source in [
             "%TAG ! tag:clarkevans.com,2002:\n",
             "hi: test\nhi2: -\nhi3: test\n",
+            "commercial-at: @text\ngrave-accent: `text\n",
             "a: 1\n\0b: 2\n",
+            "\0",
         ] {
             let tree = parser.parse(source, None).unwrap();
             assert_eq!(tree.root_node().end_byte(), source.len(), "{source:?}");
