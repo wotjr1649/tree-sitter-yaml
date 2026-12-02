@@ -19,8 +19,9 @@ Consumers depend on it from Git (for example Rust's `tree-sitter` crate through 
   Binding runtime lower bounds are in the binding manifests. Changing the ABI or a runtime lower bound needs the
   owner's approval and a major release.
 - Releases are `vMAJOR.MINOR.PATCH` tags; the latest is the highest `v*` tag (`git ls-remote --tags --sort=-v:refname
-  origin 'v*'`; no GitHub Release is required here). Record every release in `CHANGELOG.md`; record unreleased changes
-  under its `Unreleased` heading.
+  origin 'v*'`; no GitHub Release is required here). Record every release in `CHANGELOG.md`: the release PR folds the
+  changes since the previous release, with their PR numbers, into the entry (fix PRs leave `CHANGELOG.md` alone so that
+  parallel PRs do not conflict).
   - MAJOR: a node kind, field or supertype subtype is removed or renamed, or the CST of valid input that the previous
     release parsed without an error changes. Add migration notes. Valid input: the YAML 1.2 specification accepts it
     (the yaml-test-suite cases without an `error` file are the reference set).
