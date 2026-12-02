@@ -4,7 +4,7 @@ endif
 
 LANGUAGE_NAME := tree-sitter-yaml
 HOMEPAGE_URL := https://github.com/wotjr1649/tree-sitter-yaml
-VERSION := 0.7.2
+VERSION := 1.0.0
 
 # repository
 SRC_DIR := src
