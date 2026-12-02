@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+Planned as v1.0.0, the first release of this repository. It is not tagged yet; the owner approves the tag.
+
 Continued from tree-sitter-grammars/tree-sitter-yaml at `a1c4812` (after v0.7.2); see
 [ADR-0001](docs/decisions/ADR-0001-continue-from-upstream.md).
 
