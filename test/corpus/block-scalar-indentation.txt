@@ -1,0 +1,223 @@
+================================================================================
+Leading empty lines with fewer spaces than the first content line (spec 8.1.1.1)
+================================================================================
+
+a: |
+ 
+  
+  x
+   y
+b: 1
+
+--------------------------------------------------------------------------------
+
+(stream
+  (document
+    (block_node
+      (block_mapping
+        (block_mapping_pair
+          key: (flow_node
+            (plain_scalar
+              (string_scalar)))
+          value: (block_node
+            (block_scalar)))
+        (block_mapping_pair
+          key: (flow_node
+            (plain_scalar
+              (string_scalar)))
+          value: (flow_node
+            (plain_scalar
+              (integer_scalar))))))))
+
+================================================================================
+Tab after the content indentation is content (spec 8.1.1.1, 8.1.2)
+================================================================================
+
+a: |
+  	x
+  y
+b: 1
+
+--------------------------------------------------------------------------------
+
+(stream
+  (document
+    (block_node
+      (block_mapping
+        (block_mapping_pair
+          key: (flow_node
+            (plain_scalar
+              (string_scalar)))
+          value: (block_node
+            (block_scalar)))
+        (block_mapping_pair
+          key: (flow_node
+            (plain_scalar
+              (string_scalar)))
+          value: (flow_node
+            (plain_scalar
+              (integer_scalar))))))))
+
+================================================================================
+Indentation indicator: a longer leading line is content (spec 8.1.1.1)
+================================================================================
+
+a: |2
+   
+  x
+b: 1
+
+--------------------------------------------------------------------------------
+
+(stream
+  (document
+    (block_node
+      (block_mapping
+        (block_mapping_pair
+          key: (flow_node
+            (plain_scalar
+              (string_scalar)))
+          value: (block_node
+            (block_scalar)))
+        (block_mapping_pair
+          key: (flow_node
+            (plain_scalar
+              (string_scalar)))
+          value: (flow_node
+            (plain_scalar
+              (integer_scalar))))))))
+
+================================================================================
+Block scalar without content lines (spec 8.1.1.1, 8.1.1.2)
+================================================================================
+
+a: |
+   
+ 
+b: 1
+
+--------------------------------------------------------------------------------
+
+(stream
+  (document
+    (block_node
+      (block_mapping
+        (block_mapping_pair
+          key: (flow_node
+            (plain_scalar
+              (string_scalar)))
+          value: (block_node
+            (block_scalar)))
+        (block_mapping_pair
+          key: (flow_node
+            (plain_scalar
+              (string_scalar)))
+          value: (flow_node
+            (plain_scalar
+              (integer_scalar))))))))
+
+================================================================================
+Tab in a comment line after the trail comment (spec 6.6, 8.1.1.2)
+================================================================================
+
+a: |
+  x
+# trail
+	# more
+b: 1
+
+--------------------------------------------------------------------------------
+
+(stream
+  (document
+    (block_node
+      (block_mapping
+        (block_mapping_pair
+          key: (flow_node
+            (plain_scalar
+              (string_scalar)))
+          value: (block_node
+            (block_scalar)))
+        (comment)
+        (comment)
+        (block_mapping_pair
+          key: (flow_node
+            (plain_scalar
+              (string_scalar)))
+          value: (flow_node
+            (plain_scalar
+              (integer_scalar))))))))
+
+================================================================================
+Leading empty line with more spaces than the first content line (spec 8.1.1.1; yaml-test-suite 5LLU)
+:error
+================================================================================
+
+block scalar: >
+ 
+  
+   
+ invalid
+
+--------------------------------------------------------------------------------
+
+================================================================================
+Leading empty lines with more spaces before a comment-like content line (spec 8.1.1.1; yaml-test-suite S98Z)
+:error
+================================================================================
+
+empty block scalar: >
+ 
+  
+   
+ # comment
+
+--------------------------------------------------------------------------------
+
+================================================================================
+Literal block scalar with a longer first line (spec 8.1.1.1; yaml-test-suite W9L4)
+:error
+================================================================================
+
+---
+block scalar: |
+     
+  more spaces at the beginning
+  are invalid
+
+--------------------------------------------------------------------------------
+
+================================================================================
+Tab-only line in a block scalar (spec 6.1, 8.1.1.2; yaml-test-suite Y79Y/000)
+:error
+================================================================================
+
+foo: |
+	
+bar: 1
+
+--------------------------------------------------------------------------------
+
+================================================================================
+Tab-only line after block scalar content (spec 6.1, 8.1.1.2)
+:error
+================================================================================
+
+a: |
+  x
+	
+b: 1
+
+--------------------------------------------------------------------------------
+
+================================================================================
+Tab before the content indentation (spec 6.1, 8.1.1.2)
+:error
+================================================================================
+
+a: |
+  x
+ 	
+b: 1
+
+--------------------------------------------------------------------------------
