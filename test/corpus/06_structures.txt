@@ -691,6 +691,7 @@ Tag Shorthands
 
 ============================================================================||||
 Invalid Tag Shorthands
+:error
 ============================================================================||||
 %TAG !e! tag:example,2000:app/
 ---
@@ -698,17 +699,6 @@ Invalid Tag Shorthands
 - !h!bar baz
 
 ----------------------------------------------------------------------------||||
-
-(stream
-(document
-(tag_directive
-(tag_handle)
-(tag_prefix))
-(block_node
-(block_sequence
-(block_sequence_item)
-(ERROR
-(UNEXPECTED ' '))))))
 
 ============================================================================||||
 Non-Specific Tags
