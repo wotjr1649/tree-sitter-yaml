@@ -2,20 +2,12 @@ name: CI
 
 on:
   push:
-    branches: [master]
-    paths:
-      - grammar.js
-      - src/**
-      - test/**
-      - bindings/**
-      - binding.gyp
+    branches: [main]
   pull_request:
-    paths:
-      - grammar.js
-      - src/**
-      - test/**
-      - bindings/**
-      - binding.gyp
+  workflow_dispatch:
+
+permissions:
+  contents: read
 
 concurrency:
   group: ${{github.workflow}}-${{github.ref}}
@@ -23,24 +15,73 @@ concurrency:
 
 jobs:
   test:
-    name: Test parsers
+    name: Test parser
     runs-on: ${{matrix.os}}
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, windows-latest, macos-latest]
+        os: [ubuntu-24.04, windows-latest, macos-15]
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
-        with:
-          submodules: true
+        uses: actions/checkout@v7
+      - name: Read tree-sitter CLI pin
+        id: tree-sitter-pin
+        shell: bash
+        run: node -p '"ref=v" + require("./package.json").devDependencies["tree-sitter-cli"]' >> "$GITHUB_OUTPUT"
       - name: Set up tree-sitter
         uses: tree-sitter/setup-action/cli@v2
+        with:
+          tree-sitter-ref: ${{ steps.tree-sitter-pin.outputs.ref }}
+      - name: Verify generated sources
+        shell: bash
+        run: |
+          abi=$(cat ci/tree-sitter-abi.txt)
+          tree-sitter generate --abi "$abi" --js-runtime native
+          awk '
+            /^static bool ts_lex\(/ { in_main_lexer = 1 }
+            /^}/ { in_main_lexer = 0 }
+            in_main_lexer && /^[[:space:]]*case [0-9]+:/ { cases++ }
+            /^[[:space:]]*#[[:space:]]*pragma[[:space:]]+(optimize[[:space:]]*\(|clang[[:space:]]+optimize[[:space:]]+off([[:space:]]|$)|GCC[[:space:]]+optimize([[:space:](]|$))/ {
+              print FILENAME ":" FNR ": forbidden optimization pragma: " $0
+              blocked = 1
+            }
+            END { print "Main lexer cases: " (cases + 0); exit (blocked || !cases) }
+          ' src/parser.c
+          parser_abi=$(sed -n 's/^#define LANGUAGE_VERSION //p' src/parser.c)
+          if [ "$parser_abi" != "$abi" ]; then
+            echo "::error::src/parser.c LANGUAGE_VERSION $parser_abi differs from ci/tree-sitter-abi.txt $abi"
+            exit 1
+          fi
+          git diff --exit-code -- src
+          # git diff misses generated files that are not in the checkout.
+          status=$(git status --porcelain --untracked-files=all -- src)
+          if [ -n "$status" ]; then
+            printf '%s\n' "$status"
+            echo "::error::Generated sources differ from the checkout"
+            exit 1
+          fi
       - name: Run tests
         uses: tree-sitter/parser-test-action@v2
         with:
           generate: false
           test-rust: true
+
+  test-suite:
+    name: Parse yaml-test-suite
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+        with:
+          submodules: true
+      - name: Read tree-sitter CLI pin
+        id: tree-sitter-pin
+        shell: bash
+        run: node -p '"ref=v" + require("./package.json").devDependencies["tree-sitter-cli"]' >> "$GITHUB_OUTPUT"
+      - name: Set up tree-sitter
+        uses: tree-sitter/setup-action/cli@v2
+        with:
+          tree-sitter-ref: ${{ steps.tree-sitter-pin.outputs.ref }}
       - name: Set up test suite
         shell: bash
         run: |-
@@ -56,3 +97,36 @@ jobs:
         with:
           files-list: ${{runner.temp}}/test-files
           invalid-files-list: ${{runner.temp}}/invalid-files
+
+  fuzz:
+    name: Fuzz parser corpus
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+      - name: Read tree-sitter CLI pin
+        id: tree-sitter-pin
+        shell: bash
+        run: node -p '"ref=v" + require("./package.json").devDependencies["tree-sitter-cli"]' >> "$GITHUB_OUTPUT"
+      - name: Set up tree-sitter
+        uses: tree-sitter/setup-action/cli@v2
+        with:
+          tree-sitter-ref: ${{ steps.tree-sitter-pin.outputs.ref }}
+      - name: Fuzz corpus
+        shell: bash
+        env:
+          TREE_SITTER_LIBDIR: ${{ runner.temp }}/fuzz-lib
+          TREE_SITTER_LOG_SEED: '1'
+        run: |
+          log="$RUNNER_TEMP/fuzz.log"
+          timeout --kill-after=10s 120s tree-sitter fuzz --edits 3 --iterations 10 2>&1 | tee "$log"
+          # CLI 0.27.2 logs corpus failures without returning a nonzero status.
+          if grep -Eq '^[1-9][0-9]* yaml corpus tests failed fuzzing$' "$log"; then
+            echo "::error::Corpus fuzzing failed (see case and seed above)"
+            exit 1
+          fi
+          if ! grep -Eq '^  [0-9]+\. yaml - ' "$log"; then
+            echo "::error::No YAML corpus cases ran"
+            exit 1
+          fi

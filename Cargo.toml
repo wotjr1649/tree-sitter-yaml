@@ -7,7 +7,7 @@ license = "MIT"
 readme = "README.md"
 keywords = ["incremental", "parsing", "tree-sitter", "yaml"]
 categories = ["parser-implementations", "parsing", "text-editors"]
-repository = "https://github.com/tree-sitter-grammars/tree-sitter-yaml"
+repository = "https://github.com/wotjr1649/tree-sitter-yaml"
 edition = "2021"
 autoexamples = false
 

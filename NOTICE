@@ -1,0 +1,10 @@
+This repository is continued from tree-sitter-grammars/tree-sitter-yaml
+(https://github.com/tree-sitter-grammars/tree-sitter-yaml) at commit
+a1c4812a73ec5e089de8e441fdea3a921e8d5079 (after its v0.7.2 release), from
+2026-12-02 onward, with the original's history preserved.
+
+The original grammar is copyright (c) 2019-2021 Ika and copyright (c) 2024
+tree-sitter-grammars contributors, and licensed under the MIT License. See
+LICENSE for the full permission and copyright notices.
+
+The continuation is copyright (c) 2026 Kim Jae Seok and licensed under the MIT License.
