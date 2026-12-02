@@ -8,7 +8,8 @@ A tree-sitter parser for YAML files.
 [tree-sitter-grammars/tree-sitter-yaml](https://github.com/tree-sitter-grammars/tree-sitter-yaml) from commit
 `a1c4812` (after v0.7.2), with its full history ([ADR-0001](docs/decisions/ADR-0001-continue-from-upstream.md)).
 Defects are fixed here; upstream changes are adopted case by case and recorded in
-`docs/upstream-prs.md`. See [NOTICE](NOTICE).
+`docs/upstream-prs.md`. See [NOTICE](NOTICE). Known limitations, including the semantic checks left to the consumer,
+are in [docs/limitations.md](docs/limitations.md).
 
 It is not published to package registries; the `tree-sitter-yaml` packages on crates.io, npm and PyPI belong to the
 original repository. Depend on it from Git and pin a commit or tag, for example in Rust:
