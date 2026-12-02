@@ -146,6 +146,7 @@ typedef enum {
 #endif
 
 typedef struct {
+    // Rows past INT32_MAX (over 2^31 line breaks) still overflow.
     int32_t row;
     int16_t col;
     int32_t blk_imp_row;
@@ -170,8 +171,12 @@ static unsigned serialize(Scanner *scanner, char *buffer) {
     size += sizeof(int32_t);
     *(int16_t *)&buffer[size] = scanner->col;
     size += sizeof(int16_t);
-    *(int32_t *)&buffer[size] = scanner->blk_imp_row;
-    size += sizeof(int32_t);
+    // blk_imp_row is only compared for equality with the start row of a later token (MAY_UPD_IMP_COL), which is never
+    // before row. Store row - blk_imp_row saturated at INT16_MAX: any distance of at least INT16_MAX behaves the same,
+    // and the header stays at 12 bytes, so 253 indentation entries still fit in the serialization buffer.
+    int32_t blk_imp_dist = scanner->row - scanner->blk_imp_row;
+    *(int16_t *)&buffer[size] = (int16_t)(blk_imp_dist > INT16_MAX ? INT16_MAX : blk_imp_dist);
+    size += sizeof(int16_t);
     *(int16_t *)&buffer[size] = scanner->blk_imp_col;
     size += sizeof(int16_t);
     *(int16_t *)&buffer[size] = scanner->blk_imp_tab;
@@ -204,8 +209,8 @@ static void deserialize(Scanner *scanner, const char *buffer, unsigned length) {
         size += sizeof(int32_t);
         scanner->col = *(int16_t *)&buffer[size];
         size += sizeof(int16_t);
-        scanner->blk_imp_row = *(int32_t *)&buffer[size];
-        size += sizeof(int32_t);
+        scanner->blk_imp_row = scanner->row - *(int16_t *)&buffer[size];
+        size += sizeof(int16_t);
         scanner->blk_imp_col = *(int16_t *)&buffer[size];
         size += sizeof(int16_t);
         scanner->blk_imp_tab = *(int16_t *)&buffer[size];
