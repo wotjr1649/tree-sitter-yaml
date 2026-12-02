@@ -146,18 +146,19 @@ typedef enum {
 #endif
 
 typedef struct {
-    int16_t row;
+    // Rows past INT32_MAX (over 2^31 line breaks) still overflow.
+    int32_t row;
     int16_t col;
-    int16_t blk_imp_row;
+    int32_t blk_imp_row;
     int16_t blk_imp_col;
     int16_t blk_imp_tab;
     Array(int16_t) ind_typ_stk;
     Array(int16_t) ind_len_stk;
 
     // temp
-    int16_t end_row;
+    int32_t end_row;
     int16_t end_col;
-    int16_t cur_row;
+    int32_t cur_row;
     int16_t cur_col;
     int32_t cur_chr;
     int8_t sch_stt;
@@ -166,11 +167,15 @@ typedef struct {
 
 static unsigned serialize(Scanner *scanner, char *buffer) {
     size_t size = 0;
-    *(int16_t *)&buffer[size] = scanner->row;
-    size += sizeof(int16_t);
+    *(int32_t *)&buffer[size] = scanner->row;
+    size += sizeof(int32_t);
     *(int16_t *)&buffer[size] = scanner->col;
     size += sizeof(int16_t);
-    *(int16_t *)&buffer[size] = scanner->blk_imp_row;
+    // blk_imp_row is only compared for equality with the start row of a later token (MAY_UPD_IMP_COL), which is never
+    // before row. Store row - blk_imp_row saturated at INT16_MAX: any distance of at least INT16_MAX behaves the same,
+    // and the header stays at 12 bytes, so 253 indentation entries still fit in the serialization buffer.
+    int32_t blk_imp_dist = scanner->row - scanner->blk_imp_row;
+    *(int16_t *)&buffer[size] = (int16_t)(blk_imp_dist > INT16_MAX ? INT16_MAX : blk_imp_dist);
     size += sizeof(int16_t);
     *(int16_t *)&buffer[size] = scanner->blk_imp_col;
     size += sizeof(int16_t);
@@ -200,11 +205,11 @@ static void deserialize(Scanner *scanner, const char *buffer, unsigned length) {
     array_push(&scanner->ind_len_stk, -1);
     if (length > 0) {
         size_t size = 0;
-        scanner->row = *(int16_t *)&buffer[size];
-        size += sizeof(int16_t);
+        scanner->row = *(int32_t *)&buffer[size];
+        size += sizeof(int32_t);
         scanner->col = *(int16_t *)&buffer[size];
         size += sizeof(int16_t);
-        scanner->blk_imp_row = *(int16_t *)&buffer[size];
+        scanner->blk_imp_row = scanner->row - *(int16_t *)&buffer[size];
         size += sizeof(int16_t);
         scanner->blk_imp_col = *(int16_t *)&buffer[size];
         size += sizeof(int16_t);
@@ -887,7 +892,7 @@ static bool scan(Scanner *scanner, TSLexer *lexer, const bool *valid_symbols) {
         return false;
     }
 
-    int16_t bgn_row = scanner->cur_row;
+    int32_t bgn_row = scanner->cur_row;
     int16_t bgn_col = scanner->cur_col;
     int32_t bgn_chr = lexer->lookahead;
 
