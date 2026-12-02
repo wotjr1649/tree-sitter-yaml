@@ -137,14 +137,20 @@ module.exports = grammar({
   ],
 
   rules: {
-    stream: $ => seq(optional(choice(
+    stream: $ => choice(seq(optional(choice(
       seq(
         choice($._bgn_imp_doc, $._drs_doc, $._exp_doc),
         optional(choice($._doc_w_bgn_w_end_seq, $._doc_w_bgn_wo_end_seq))),
       seq(
         choice($._bgn_imp_doc_end, $._drs_doc_end, $._exp_doc_end, $._doc_end),
         optional(choice($._doc_w_bgn_w_end_seq, $._doc_w_bgn_wo_end_seq, $._doc_wo_bgn_w_end_seq, $._doc_wo_bgn_wo_end_seq))),
-    )), $._eof),
+    )), $._eof), seq($._nonchar, $._err_rec)),
+
+    // The only token of the generated lexer. U+FFFF is not printable (YAML 1.2.2 section 5.1); inside quoted scalars,
+    // where JSON compatibility allows it, the scanner consumes it first, and the alternative above can never complete
+    // (the scanner never returns _err_rec). Without any internal token, tree-sitter generates a lexer that accepts end of
+    // input wherever the scanner finds no token, which ended trees early (issue #14, tree-sitter/tree-sitter#6147).
+    _nonchar: _ => /\uFFFF/,
 
     _doc_w_bgn_w_end_seq: $ => seq(
       $._doc_w_bgn_w_end,
@@ -711,6 +717,7 @@ function recursive_alias(rule, alias_map, checklist) {
       }
     case 'BLANK':
     case 'ALIAS':
+    case 'PATTERN':
       return rule;
     default:
       throw new Error(`Unexpected rule type ${JSON.stringify(rule.type)}`);

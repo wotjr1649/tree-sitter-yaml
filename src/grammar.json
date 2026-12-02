@@ -3,159 +3,181 @@
   "name": "yaml",
   "rules": {
     "stream": {
-      "type": "SEQ",
+      "type": "CHOICE",
       "members": [
         {
-          "type": "CHOICE",
+          "type": "SEQ",
           "members": [
             {
               "type": "CHOICE",
               "members": [
                 {
-                  "type": "SEQ",
+                  "type": "CHOICE",
                   "members": [
                     {
-                      "type": "CHOICE",
-                      "members": [
-                        {
-                          "type": "ALIAS",
-                          "content": {
-                            "type": "SYMBOL",
-                            "name": "_bgn_imp_doc"
-                          },
-                          "named": true,
-                          "value": "document"
-                        },
-                        {
-                          "type": "ALIAS",
-                          "content": {
-                            "type": "SYMBOL",
-                            "name": "_drs_doc"
-                          },
-                          "named": true,
-                          "value": "document"
-                        },
-                        {
-                          "type": "ALIAS",
-                          "content": {
-                            "type": "SYMBOL",
-                            "name": "_exp_doc"
-                          },
-                          "named": true,
-                          "value": "document"
-                        }
-                      ]
-                    },
-                    {
-                      "type": "CHOICE",
+                      "type": "SEQ",
                       "members": [
                         {
                           "type": "CHOICE",
                           "members": [
                             {
-                              "type": "SYMBOL",
-                              "name": "_doc_w_bgn_w_end_seq"
+                              "type": "ALIAS",
+                              "content": {
+                                "type": "SYMBOL",
+                                "name": "_bgn_imp_doc"
+                              },
+                              "named": true,
+                              "value": "document"
                             },
                             {
-                              "type": "SYMBOL",
-                              "name": "_doc_w_bgn_wo_end_seq"
+                              "type": "ALIAS",
+                              "content": {
+                                "type": "SYMBOL",
+                                "name": "_drs_doc"
+                              },
+                              "named": true,
+                              "value": "document"
+                            },
+                            {
+                              "type": "ALIAS",
+                              "content": {
+                                "type": "SYMBOL",
+                                "name": "_exp_doc"
+                              },
+                              "named": true,
+                              "value": "document"
                             }
                           ]
                         },
                         {
-                          "type": "BLANK"
+                          "type": "CHOICE",
+                          "members": [
+                            {
+                              "type": "CHOICE",
+                              "members": [
+                                {
+                                  "type": "SYMBOL",
+                                  "name": "_doc_w_bgn_w_end_seq"
+                                },
+                                {
+                                  "type": "SYMBOL",
+                                  "name": "_doc_w_bgn_wo_end_seq"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "BLANK"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "SEQ",
+                      "members": [
+                        {
+                          "type": "CHOICE",
+                          "members": [
+                            {
+                              "type": "ALIAS",
+                              "content": {
+                                "type": "SYMBOL",
+                                "name": "_bgn_imp_doc_end"
+                              },
+                              "named": true,
+                              "value": "document"
+                            },
+                            {
+                              "type": "ALIAS",
+                              "content": {
+                                "type": "SYMBOL",
+                                "name": "_drs_doc_end"
+                              },
+                              "named": true,
+                              "value": "document"
+                            },
+                            {
+                              "type": "ALIAS",
+                              "content": {
+                                "type": "SYMBOL",
+                                "name": "_exp_doc_end"
+                              },
+                              "named": true,
+                              "value": "document"
+                            },
+                            {
+                              "type": "ALIAS",
+                              "content": {
+                                "type": "SYMBOL",
+                                "name": "_doc_end"
+                              },
+                              "named": true,
+                              "value": "document"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "CHOICE",
+                          "members": [
+                            {
+                              "type": "CHOICE",
+                              "members": [
+                                {
+                                  "type": "SYMBOL",
+                                  "name": "_doc_w_bgn_w_end_seq"
+                                },
+                                {
+                                  "type": "SYMBOL",
+                                  "name": "_doc_w_bgn_wo_end_seq"
+                                },
+                                {
+                                  "type": "SYMBOL",
+                                  "name": "_doc_wo_bgn_w_end_seq"
+                                },
+                                {
+                                  "type": "SYMBOL",
+                                  "name": "_doc_wo_bgn_wo_end_seq"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "BLANK"
+                            }
+                          ]
                         }
                       ]
                     }
                   ]
                 },
                 {
-                  "type": "SEQ",
-                  "members": [
-                    {
-                      "type": "CHOICE",
-                      "members": [
-                        {
-                          "type": "ALIAS",
-                          "content": {
-                            "type": "SYMBOL",
-                            "name": "_bgn_imp_doc_end"
-                          },
-                          "named": true,
-                          "value": "document"
-                        },
-                        {
-                          "type": "ALIAS",
-                          "content": {
-                            "type": "SYMBOL",
-                            "name": "_drs_doc_end"
-                          },
-                          "named": true,
-                          "value": "document"
-                        },
-                        {
-                          "type": "ALIAS",
-                          "content": {
-                            "type": "SYMBOL",
-                            "name": "_exp_doc_end"
-                          },
-                          "named": true,
-                          "value": "document"
-                        },
-                        {
-                          "type": "ALIAS",
-                          "content": {
-                            "type": "SYMBOL",
-                            "name": "_doc_end"
-                          },
-                          "named": true,
-                          "value": "document"
-                        }
-                      ]
-                    },
-                    {
-                      "type": "CHOICE",
-                      "members": [
-                        {
-                          "type": "CHOICE",
-                          "members": [
-                            {
-                              "type": "SYMBOL",
-                              "name": "_doc_w_bgn_w_end_seq"
-                            },
-                            {
-                              "type": "SYMBOL",
-                              "name": "_doc_w_bgn_wo_end_seq"
-                            },
-                            {
-                              "type": "SYMBOL",
-                              "name": "_doc_wo_bgn_w_end_seq"
-                            },
-                            {
-                              "type": "SYMBOL",
-                              "name": "_doc_wo_bgn_wo_end_seq"
-                            }
-                          ]
-                        },
-                        {
-                          "type": "BLANK"
-                        }
-                      ]
-                    }
-                  ]
+                  "type": "BLANK"
                 }
               ]
             },
             {
-              "type": "BLANK"
+              "type": "SYMBOL",
+              "name": "_eof"
             }
           ]
         },
         {
-          "type": "SYMBOL",
-          "name": "_eof"
+          "type": "SEQ",
+          "members": [
+            {
+              "type": "SYMBOL",
+              "name": "_nonchar"
+            },
+            {
+              "type": "SYMBOL",
+              "name": "_err_rec"
+            }
+          ]
         }
       ]
+    },
+    "_nonchar": {
+      "type": "PATTERN",
+      "value": "\\uFFFF"
     },
     "_doc_w_bgn_w_end_seq": {
       "type": "SEQ",
