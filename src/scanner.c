@@ -302,6 +302,8 @@ static inline bool is_ns_char(int32_t c) {
            (c >= 0xff00 && c <= 0xfffd) || (c >= 0x10000 && c <= 0x10ffff);
 }
 
+static inline bool is_nb_char(int32_t c) { return is_ns_char(c) || is_wsp(c); }
+
 static inline bool is_c_indicator(int32_t c) {
     return c == '-' || c == '?' || c == ':' || c == ',' || c == '[' || c == ']' || c == '{' || c == '}' || c == '#' ||
            c == '&' || c == '*' || c == '!' || c == '|' || c == '>' || c == '\'' || c == '"' || c == '%' || c == '@' ||
@@ -721,7 +723,7 @@ static bool scn_blk_str_bgn(Scanner *scanner, TSLexer *lexer, TSSymbol result_sy
         }
         if (lexer->lookahead == '#') {
             adv(scanner, lexer);
-            while (!is_nwl(lexer->lookahead) && lexer->lookahead != 0) {
+            while (is_nb_char(lexer->lookahead)) {
                 adv(scanner, lexer);
             }
         }
@@ -861,7 +863,7 @@ static bool scan(Scanner *scanner, TSLexer *lexer, const bool *valid_symbols) {
                     ? scanner->cur_row == scanner->row
                     : scanner->cur_col == 0 || scanner->cur_row != scanner->row || scanner->cur_col > scanner->col) {
                 adv(scanner, lexer);
-                while (!is_nwl(lexer->lookahead) && lexer->lookahead != 0) {
+                while (is_nb_char(lexer->lookahead)) {
                     adv(scanner, lexer);
                 }
                 mrk_end(scanner, lexer);
