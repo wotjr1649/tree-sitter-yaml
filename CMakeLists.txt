@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.13)
 
 project(tree-sitter-yaml
-        VERSION "0.7.2"
+        VERSION "1.0.0"
         DESCRIPTION "YAML grammar for tree-sitter"
         HOMEPAGE_URL "https://github.com/wotjr1649/tree-sitter-yaml"
         LANGUAGES C)
