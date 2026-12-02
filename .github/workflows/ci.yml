@@ -52,7 +52,7 @@ jobs:
             fi
           done < <(find -L examples/yaml-test-suite/name -name in.yaml)
       - name: Parse test suite
-        uses: tree-sitter/parse-action@v4
+        uses: tree-sitter/parse-action@v5
         with:
           files-list: ${{runner.temp}}/test-files
           invalid-files-list: ${{runner.temp}}/invalid-files
