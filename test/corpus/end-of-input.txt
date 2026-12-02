@@ -1,0 +1,47 @@
+================================================================================
+Block sequence indicator as a mapping value, rest of the stream kept (spec 8.2.2, 9.2; #12)
+================================================================================
+
+hi: test
+hi2: -
+hi3: test
+
+--------------------------------------------------------------------------------
+
+(stream
+  (document
+    (block_node
+      (block_mapping
+        (block_mapping_pair
+          key: (flow_node
+            (plain_scalar
+              (string_scalar)))
+          value: (flow_node
+            (plain_scalar
+              (string_scalar))))
+        (block_mapping_pair
+          key: (flow_node
+            (plain_scalar
+              (string_scalar))))
+        (ERROR
+          (UNEXPECTED ' '))))))
+
+================================================================================
+Reserved indicators, rest of the stream kept (spec 5.3, 9.2)
+================================================================================
+
+commercial-at: @text
+grave-accent: `text
+
+--------------------------------------------------------------------------------
+
+(stream
+  (document
+    (block_node
+      (block_mapping
+        (block_mapping_pair
+          key: (flow_node
+            (plain_scalar
+              (string_scalar))))
+        (ERROR
+          (UNEXPECTED ' '))))))

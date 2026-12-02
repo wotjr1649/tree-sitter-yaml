@@ -1,5 +1,8 @@
 * text=auto eol=lf
 
+# NUL bytes are test input; keep the bytes and show text diffs
+test/corpus/nul-bytes.txt -text diff
+
 # Generated source files
 src/*.json linguist-generated
 src/parser.c linguist-generated

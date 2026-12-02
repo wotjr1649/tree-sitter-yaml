@@ -48,4 +48,21 @@ mod tests {
             .set_language(&super::LANGUAGE.into())
             .expect("Error loading YAML parser");
     }
+
+    #[test]
+    fn test_root_covers_input() {
+        let mut parser = tree_sitter::Parser::new();
+        parser
+            .set_language(&super::LANGUAGE.into())
+            .expect("Error loading YAML parser");
+        // Inputs whose trees used to end before the end of the input (issue #14).
+        for source in [
+            "%TAG ! tag:clarkevans.com,2002:\n",
+            "hi: test\nhi2: -\nhi3: test\n",
+            "a: 1\n\0b: 2\n",
+        ] {
+            let tree = parser.parse(source, None).unwrap();
+            assert_eq!(tree.root_node().end_byte(), source.len(), "{source:?}");
+        }
+    }
 }
