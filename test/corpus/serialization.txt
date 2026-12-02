@@ -1,0 +1,118 @@
+================================================================================
+Compact block sequences nested 253 levels (spec 8.2.1), the deepest that fits the scanner state
+================================================================================
+
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - x
+
+--------------------------------------------------------------------------------
+
+(stream (document (block_node (block_sequence (block_sequence_item (block_node (block_sequence (block_sequence_item
+(block_node (block_sequence (block_sequence_item (block_node (block_sequence (block_sequence_item (block_node
+(block_sequence (block_sequence_item (block_node (block_sequence (block_sequence_item (block_node (block_sequence
+(block_sequence_item (block_node (block_sequence (block_sequence_item (block_node (block_sequence (block_sequence_item
+(block_node (block_sequence (block_sequence_item (block_node (block_sequence (block_sequence_item (block_node
+(block_sequence (block_sequence_item (block_node (block_sequence (block_sequence_item (block_node (block_sequence
+(block_sequence_item (block_node (block_sequence (block_sequence_item (block_node (block_sequence (block_sequence_item
+(block_node (block_sequence (block_sequence_item (block_node (block_sequence (block_sequence_item (block_node
+(block_sequence (block_sequence_item (block_node (block_sequence (block_sequence_item (block_node (block_sequence
+(block_sequence_item (block_node (block_sequence (block_sequence_item (block_node (block_sequence (block_sequence_item
+(block_node (block_sequence (block_sequence_item (block_node (block_sequence (block_sequence_item (block_node
+(block_sequence (block_sequence_item (block_node (block_sequence (block_sequence_item (block_node (block_sequence
+(block_sequence_item (block_node (block_sequence (block_sequence_item (block_node (block_sequence (block_sequence_item
+(block_node (block_sequence (block_sequence_item (block_node (block_sequence (block_sequence_item (block_node
+(block_sequence (block_sequence_item (block_node (block_sequence (block_sequence_item (block_node (block_sequence
+(block_sequence_item (block_node (block_sequence (block_sequence_item (block_node (block_sequence (block_sequence_item
+(block_node (block_sequence (block_sequence_item (block_node (block_sequence (block_sequence_item (block_node
+(block_sequence (block_sequence_item (block_node (block_sequence (block_sequence_item (block_node (block_sequence
+(block_sequence_item (block_node (block_sequence (block_sequence_item (block_node (block_sequence (block_sequence_item
+(block_node (block_sequence (block_sequence_item (block_node (block_sequence (block_sequence_item (block_node
+(block_sequence (block_sequence_item (block_node (block_sequence (block_sequence_item (block_node (block_sequence
+(block_sequence_item (block_node (block_sequence (block_sequence_item (block_node (block_sequence (block_sequence_item
+(block_node (block_sequence (block_sequence_item (block_node (block_sequence (block_sequence_item (block_node
+(block_sequence (block_sequence_item (block_node (block_sequence (block_sequence_item (block_node (block_sequence
+(block_sequence_item (block_node (block_sequence (block_sequence_item (block_node (block_sequence (block_sequence_item
+(block_node (block_sequence (block_sequence_item (block_node (block_sequence (block_sequence_item (block_node
+(block_sequence (block_sequence_item (block_node (block_sequence (block_sequence_item (block_node (block_sequence
+(block_sequence_item (block_node (block_sequence (block_sequence_item (block_node (block_sequence (block_sequence_item
+(block_node (block_sequence (block_sequence_item (block_node (block_sequence (block_sequence_item (block_node
+(block_sequence (block_sequence_item (block_node (block_sequence (block_sequence_item (block_node (block_sequence
+(block_sequence_item (block_node (block_sequence (block_sequence_item (block_node (block_sequence (block_sequence_item
+(block_node (block_sequence (block_sequence_item (block_node (block_sequence (block_sequence_item (block_node
+(block_sequence (block_sequence_item (block_node (block_sequence (block_sequence_item (block_node (block_sequence
+(block_sequence_item (block_node (block_sequence (block_sequence_item (block_node (block_sequence (block_sequence_item
+(block_node (block_sequence (block_sequence_item (block_node (block_sequence (block_sequence_item (block_node
+(block_sequence (block_sequence_item (block_node (block_sequence (block_sequence_item (block_node (block_sequence
+(block_sequence_item (block_node (block_sequence (block_sequence_item (block_node (block_sequence (block_sequence_item
+(block_node (block_sequence (block_sequence_item (block_node (block_sequence (block_sequence_item (block_node
+(block_sequence (block_sequence_item (block_node (block_sequence (block_sequence_item (block_node (block_sequence
+(block_sequence_item (block_node (block_sequence (block_sequence_item (block_node (block_sequence (block_sequence_item
+(block_node (block_sequence (block_sequence_item (block_node (block_sequence (block_sequence_item (block_node
+(block_sequence (block_sequence_item (block_node (block_sequence (block_sequence_item (block_node (block_sequence
+(block_sequence_item (block_node (block_sequence (block_sequence_item (block_node (block_sequence (block_sequence_item
+(block_node (block_sequence (block_sequence_item (block_node (block_sequence (block_sequence_item (block_node
+(block_sequence (block_sequence_item (block_node (block_sequence (block_sequence_item (block_node (block_sequence
+(block_sequence_item (block_node (block_sequence (block_sequence_item (block_node (block_sequence (block_sequence_item
+(block_node (block_sequence (block_sequence_item (block_node (block_sequence (block_sequence_item (block_node
+(block_sequence (block_sequence_item (block_node (block_sequence (block_sequence_item (block_node (block_sequence
+(block_sequence_item (block_node (block_sequence (block_sequence_item (block_node (block_sequence (block_sequence_item
+(block_node (block_sequence (block_sequence_item (block_node (block_sequence (block_sequence_item (block_node
+(block_sequence (block_sequence_item (block_node (block_sequence (block_sequence_item (block_node (block_sequence
+(block_sequence_item (block_node (block_sequence (block_sequence_item (block_node (block_sequence (block_sequence_item
+(block_node (block_sequence (block_sequence_item (block_node (block_sequence (block_sequence_item (block_node
+(block_sequence (block_sequence_item (block_node (block_sequence (block_sequence_item (block_node (block_sequence
+(block_sequence_item (block_node (block_sequence (block_sequence_item (block_node (block_sequence (block_sequence_item
+(block_node (block_sequence (block_sequence_item (block_node (block_sequence (block_sequence_item (block_node
+(block_sequence (block_sequence_item (block_node (block_sequence (block_sequence_item (block_node (block_sequence
+(block_sequence_item (block_node (block_sequence (block_sequence_item (block_node (block_sequence (block_sequence_item
+(block_node (block_sequence (block_sequence_item (block_node (block_sequence (block_sequence_item (block_node
+(block_sequence (block_sequence_item (block_node (block_sequence (block_sequence_item (block_node (block_sequence
+(block_sequence_item (block_node (block_sequence (block_sequence_item (block_node (block_sequence (block_sequence_item
+(block_node (block_sequence (block_sequence_item (block_node (block_sequence (block_sequence_item (block_node
+(block_sequence (block_sequence_item (block_node (block_sequence (block_sequence_item (block_node (block_sequence
+(block_sequence_item (block_node (block_sequence (block_sequence_item (block_node (block_sequence (block_sequence_item
+(block_node (block_sequence (block_sequence_item (block_node (block_sequence (block_sequence_item (block_node
+(block_sequence (block_sequence_item (block_node (block_sequence (block_sequence_item (block_node (block_sequence
+(block_sequence_item (block_node (block_sequence (block_sequence_item (block_node (block_sequence (block_sequence_item
+(block_node (block_sequence (block_sequence_item (block_node (block_sequence (block_sequence_item (block_node
+(block_sequence (block_sequence_item (block_node (block_sequence (block_sequence_item (block_node (block_sequence
+(block_sequence_item (block_node (block_sequence (block_sequence_item (block_node (block_sequence (block_sequence_item
+(block_node (block_sequence (block_sequence_item (block_node (block_sequence (block_sequence_item (block_node
+(block_sequence (block_sequence_item (block_node (block_sequence (block_sequence_item (block_node (block_sequence
+(block_sequence_item (block_node (block_sequence (block_sequence_item (block_node (block_sequence (block_sequence_item
+(block_node (block_sequence (block_sequence_item (block_node (block_sequence (block_sequence_item (block_node
+(block_sequence (block_sequence_item (block_node (block_sequence (block_sequence_item (block_node (block_sequence
+(block_sequence_item (block_node (block_sequence (block_sequence_item (block_node (block_sequence (block_sequence_item
+(block_node (block_sequence (block_sequence_item (block_node (block_sequence (block_sequence_item (block_node
+(block_sequence (block_sequence_item (block_node (block_sequence (block_sequence_item (block_node (block_sequence
+(block_sequence_item (block_node (block_sequence (block_sequence_item (block_node (block_sequence (block_sequence_item
+(block_node (block_sequence (block_sequence_item (block_node (block_sequence (block_sequence_item (block_node
+(block_sequence (block_sequence_item (block_node (block_sequence (block_sequence_item (block_node (block_sequence
+(block_sequence_item (block_node (block_sequence (block_sequence_item (block_node (block_sequence (block_sequence_item
+(block_node (block_sequence (block_sequence_item (block_node (block_sequence (block_sequence_item (block_node
+(block_sequence (block_sequence_item (block_node (block_sequence (block_sequence_item (block_node (block_sequence
+(block_sequence_item (block_node (block_sequence (block_sequence_item (block_node (block_sequence (block_sequence_item
+(block_node (block_sequence (block_sequence_item (block_node (block_sequence (block_sequence_item (block_node
+(block_sequence (block_sequence_item (block_node (block_sequence (block_sequence_item (block_node (block_sequence
+(block_sequence_item (block_node (block_sequence (block_sequence_item (block_node (block_sequence (block_sequence_item
+(block_node (block_sequence (block_sequence_item (block_node (block_sequence (block_sequence_item (block_node
+(block_sequence (block_sequence_item (block_node (block_sequence (block_sequence_item (block_node (block_sequence
+(block_sequence_item (block_node (block_sequence (block_sequence_item (block_node (block_sequence (block_sequence_item
+(block_node (block_sequence (block_sequence_item (block_node (block_sequence (block_sequence_item (block_node
+(block_sequence (block_sequence_item (block_node (block_sequence (block_sequence_item (block_node (block_sequence
+(block_sequence_item (block_node (block_sequence (block_sequence_item (block_node (block_sequence (block_sequence_item
+(block_node (block_sequence (block_sequence_item (block_node (block_sequence (block_sequence_item (block_node
+(block_sequence (block_sequence_item (block_node (block_sequence (block_sequence_item (block_node (block_sequence
+(block_sequence_item (block_node (block_sequence (block_sequence_item (block_node (block_sequence (block_sequence_item
+(block_node (block_sequence (block_sequence_item (block_node (block_sequence (block_sequence_item (block_node
+(block_sequence (block_sequence_item (block_node (block_sequence (block_sequence_item (block_node (block_sequence
+(block_sequence_item (block_node (block_sequence (block_sequence_item (block_node (block_sequence (block_sequence_item
+(block_node (block_sequence (block_sequence_item (block_node (block_sequence (block_sequence_item (block_node
+(block_sequence (block_sequence_item (block_node (block_sequence (block_sequence_item (block_node (block_sequence
+(block_sequence_item (block_node (block_sequence (block_sequence_item (block_node (block_sequence (block_sequence_item
+(block_node (block_sequence (block_sequence_item (block_node (block_sequence (block_sequence_item (block_node
+(block_sequence (block_sequence_item (block_node (block_sequence (block_sequence_item (block_node (block_sequence
+(block_sequence_item (block_node (block_sequence (block_sequence_item (block_node (block_sequence (block_sequence_item
+(block_node (block_sequence (block_sequence_item (block_node (block_sequence (block_sequence_item (block_node
+(block_sequence (block_sequence_item (block_node (block_sequence (block_sequence_item (block_node (block_sequence
+(block_sequence_item (block_node (block_sequence (block_sequence_item (flow_node (plain_scalar
+(string_scalar))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
