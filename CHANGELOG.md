@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- Removed the C, Go, Node.js, Python and Swift bindings and the build files that only served them (`go.mod`,
+  `CMakeLists.txt`, `Makefile`, `Package.swift`, `binding.gyp`, `setup.py`, `pyproject.toml` and similar); the repository
+  is in maintenance mode and keeps `bindings/rust`. No change to `src/`, the grammar or the trees.
+  See [ADR-0002](docs/decisions/ADR-0002-rust-only-bindings.md).
+
 ## 1.0.0
 
 The first release of this repository. It continues tree-sitter-grammars/tree-sitter-yaml from commit `a1c4812`

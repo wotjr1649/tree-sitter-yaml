@@ -32,8 +32,8 @@ CI runs for every pull request and push to `main`:
 - **Rust binding** (`bindings/rust`), on Linux, macOS and Windows: `cargo test` with the `tree-sitter` crate 0.27,
   including the tests in `tests/`.
 
-The C, Go, Node.js, Python and Swift bindings and the CMake, Make and package manifests are kept from the original
-grammar but are not built or tested here.
+Only the Rust binding is kept. The C, Go, Node.js, Python and Swift bindings and their CMake, Make, SwiftPM,
+node-gyp and Python build files were removed ([ADR-0002](docs/decisions/ADR-0002-rust-only-bindings.md)).
 
 ## References
 
