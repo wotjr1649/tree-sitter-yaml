@@ -15,6 +15,17 @@
       "injection-regex": "^yaml$"
     }
   ],
+  "bindings": {
+    "c": false,
+    "go": false,
+    "java": false,
+    "kotlin": false,
+    "node": false,
+    "python": false,
+    "rust": true,
+    "swift": false,
+    "zig": false
+  },
   "metadata": {
     "version": "1.0.0",
     "license": "MIT",

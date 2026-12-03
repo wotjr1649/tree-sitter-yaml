@@ -2,7 +2,9 @@
 
 This owner-maintained YAML grammar continues from tree-sitter-grammars/tree-sitter-yaml. See
 [ADR-0001](docs/decisions/ADR-0001-continue-from-upstream.md) for the baseline and how upstream changes are adopted.
-Consumers depend on it from Git (for example Rust's `tree-sitter` crate through `bindings/rust`) and pin commits or tags.
+Consumers are Rust programs that depend on it from Git through `bindings/rust` and pin commits or tags. The repository is in
+maintenance mode and carries only the Rust binding ([ADR-0002](docs/decisions/ADR-0002-rust-only-bindings.md)); do not
+add other language bindings or their build files.
 
 ## Rules
 
@@ -15,8 +17,8 @@ Consumers depend on it from Git (for example Rust's `tree-sitter` crate through 
   tree-sitter release (`gh release view -R tree-sitter/tree-sitter`). Move it in its own PR: regenerate, compare full
   CSTs on the fixed inputs and record generated-code differences. Identical trees are a patch release; otherwise follow
   the SemVer rules below.
-- The ABI is in `ci/tree-sitter-abi.txt`; the CI generate command and the `CMakeLists.txt` default read it.
-  Binding runtime lower bounds are in the binding manifests. Changing the ABI or a runtime lower bound needs the
+- The ABI is in `ci/tree-sitter-abi.txt`; the CI generate command reads it.
+  The binding runtime lower bounds are in `Cargo.toml`. Changing the ABI or a runtime lower bound needs the
   owner's approval and a major release.
 - Releases are `vMAJOR.MINOR.PATCH` tags; the latest is the highest `v*` tag (`git ls-remote --tags --sort=-v:refname
   origin 'v*'`; no GitHub Release is required here). Record every release in `CHANGELOG.md`: the release PR folds the
