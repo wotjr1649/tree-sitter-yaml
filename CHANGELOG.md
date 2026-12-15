@@ -1,11 +1,17 @@
 # Changelog
 
-## Unreleased
+## 1.1.0
 
+A minor release by the owner's decision: the schema grammars move to ABI 15 and the non-Rust bindings are removed. The root
+`src/`, the grammar and every parse tree are unchanged.
+
+- The schema grammars (`schema/core`, `schema/json`, `schema/legacy`) are generated with ABI 15, like the root grammar,
+  instead of ABI 14 (#21). The AGENTS.md ABI rule names this move as its only exception
+  ([ADR-0003](docs/decisions/ADR-0003-schema-abi-15.md), #22).
 - Removed the C, Go, Node.js, Python and Swift bindings and the build files that only served them (`go.mod`,
   `CMakeLists.txt`, `Makefile`, `Package.swift`, `binding.gyp`, `setup.py`, `pyproject.toml` and similar); the repository
   is in maintenance mode and keeps `bindings/rust`. No change to `src/`, the grammar or the trees.
-  See [ADR-0002](docs/decisions/ADR-0002-rust-only-bindings.md).
+  See [ADR-0002](docs/decisions/ADR-0002-rust-only-bindings.md) (#20).
 
 ## 1.0.0
 
