@@ -17,9 +17,11 @@ add other language bindings or their build files.
   tree-sitter release (`gh release view -R tree-sitter/tree-sitter`). Move it in its own PR: regenerate, compare full
   CSTs on the fixed inputs and record generated-code differences. Identical trees are a patch release; otherwise follow
   the SemVer rules below.
-- The ABI is in `ci/tree-sitter-abi.txt`; the CI generate command reads it.
+- The ABI is in `ci/tree-sitter-abi.txt`; the CI generate command reads it. The three schema grammars (`schema/core`,
+  `schema/json`, `schema/legacy`) generate with the same ABI in their `package.json` scripts.
   The binding runtime lower bounds are in `Cargo.toml`. Changing the ABI or a runtime lower bound needs the
-  owner's approval and a major release.
+  owner's approval and a major release. The one exception is the schema grammars' move from ABI 14 to 15 in v1.1.0,
+  which left the root `src/` and every tree unchanged ([ADR-0003](docs/decisions/ADR-0003-schema-abi-15.md)).
 - Releases are `vMAJOR.MINOR.PATCH` tags; the latest is the highest `v*` tag (`git ls-remote --tags --sort=-v:refname
   origin 'v*'`; no GitHub Release is required here). Record every release in `CHANGELOG.md`: the release PR folds the
   changes since the previous release, with their PR numbers, into the entry (fix PRs leave `CHANGELOG.md` alone so that
